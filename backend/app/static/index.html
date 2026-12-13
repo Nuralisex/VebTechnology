@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личный планировщик задач с авторизацией и REST API.">
+  <title>Планировщик задач</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div><p class="eyebrow">Личный кабинет</p><h1>Планировщик</h1></div>
+      <button class="button button-quiet" id="logout-button" type="button" hidden>Выйти</button>
+    </div>
+  </header>
+  <main id="main" class="page-shell">
+    <section id="auth-panel" class="card auth-card" aria-labelledby="auth-title">
+      <p class="eyebrow">Ваши планы в одном месте</p>
+      <h2 id="auth-title">Войти в планировщик</h2>
+      <p class="muted">Создайте аккаунт или войдите, чтобы открыть свои задачи.</p>
+      <p id="auth-message" class="notice" role="status" aria-live="polite" hidden></p>
+      <form id="auth-form" class="form-stack" data-mode="login">
+        <label for="auth-email">Email</label>
+        <input id="auth-email" name="email" type="email" autocomplete="username" required maxlength="320">
+        <label for="auth-password">Пароль</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128">
+        <button id="auth-submit" class="button" type="submit">Войти</button>
+      </form>
+      <p class="auth-switch"><span id="auth-switch-copy">Нет аккаунта?</span> <button id="auth-mode-button" class="text-button" type="button">Зарегистрироваться</button></p>
+    </section>
+
+    <section id="planner-panel" hidden aria-labelledby="planner-title">
+      <div class="welcome-row"><div><p class="eyebrow">Мои планы</p><h2 id="planner-title">Задачи</h2></div><p id="account-label" class="muted"></p></div>
+      <p id="task-message" class="notice" role="status" aria-live="polite" hidden></p>
+      <div class="planner-grid">
+        <section class="card" aria-labelledby="form-title">
+          <h3 id="form-title">Новая задача</h3>
+          <form id="task-form" class="form-stack">
+            <label for="task-title">Название</label>
+            <input id="task-title" name="title" required minlength="2" maxlength="160" placeholder="Например, подготовить проект">
+            <label for="task-description">Описание</label>
+            <textarea id="task-description" name="description" rows="3" maxlength="4000"></textarea>
+            <div class="field-row">
+              <div class="field"><label for="task-due">Срок</label><input id="task-due" name="due_at" type="datetime-local"></div>
+              <div class="field"><label for="task-priority">Приоритет</label><select id="task-priority" name="priority"><option value="low">Низкий</option><option value="normal" selected>Обычный</option><option value="high">Высокий</option></select></div>
+            </div>
+            <label for="task-tags">Метки через запятую</label>
+            <input id="task-tags" name="tags" maxlength="320" placeholder="учёба, проект">
+            <button id="task-submit" class="button" type="submit">Добавить задачу</button>
+            <button id="cancel-edit" class="button button-quiet" type="button" hidden>Отменить редактирование</button>
+          </form>
+        </section>
+        <section class="card task-card" aria-labelledby="list-title">
+          <div class="list-heading"><div><h3 id="list-title">Мой список</h3><p id="task-count" class="muted"></p></div></div>
+          <form id="filter-form" class="filters" role="search">
+            <label class="visually-hidden" for="filter-status">Статус</label>
+            <select id="filter-status" name="status"><option value="">Все статусы</option><option value="todo">К выполнению</option><option value="in_progress">В процессе</option><option value="done">Выполнено</option></select>
+            <label class="visually-hidden" for="filter-priority">Приоритет</label>
+            <select id="filter-priority" name="priority"><option value="">Все приоритеты</option><option value="low">Низкий</option><option value="normal">Обычный</option><option value="high">Высокий</option></select>
+            <label class="visually-hidden" for="filter-search">Поиск</label>
+            <input id="filter-search" name="search" type="search" maxlength="100" placeholder="Найти задачу">
+            <button class="button button-small" type="submit">Найти</button>
+          </form>
+          <ul id="task-list" class="task-list" aria-label="Список задач"></ul>
+          <p id="empty-state" class="empty-state" hidden>Здесь пока пусто. Добавьте первую задачу.</p>
+          <div class="pagination"><button id="previous-page" class="button button-quiet button-small" type="button">Назад</button><span id="page-label" class="muted"></span><button id="next-page" class="button button-quiet button-small" type="button">Дальше</button></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Планировщик задач · Лабораторные работы 7–12</p></footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.git
+.github
+.venv
+__pycache__
+*.py[cod]
+.env
+_report_qa
+Отчет*.docx
+*.pdf
