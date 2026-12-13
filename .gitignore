@@ -9,3 +9,5 @@ dist/
 build/
 *.egg-info/
 backend/.coverage
+submissions/
+_report_qa/
